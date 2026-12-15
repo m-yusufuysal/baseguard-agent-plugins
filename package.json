@@ -1,0 +1,13 @@
+{
+  "name": "baseguard-agent-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node test/plugins.test.mjs"
+  },
+  "license": "MIT"
+}

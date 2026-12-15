@@ -1,0 +1,31 @@
+{
+  "name": "n8n-nodes-baseguard",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "nodes/BaseGuard.node.js",
+  "description": "Official n8n Community Node for BaseGuard — 58 real-time crypto arbitrage, Polymarket surebets, perp liquidation, MEV slippage, Base/Solana rug-check & Ed25519 signed compliance workflows.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "baseguard",
+    "crypto-arbitrage",
+    "polymarket",
+    "solana",
+    "base",
+    "trading-bot",
+    "x402"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "credentials/BaseGuardApi.credentials.js"
+    ],
+    "nodes": [
+      "nodes/BaseGuard.node.js"
+    ]
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

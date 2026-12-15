@@ -1,0 +1,27 @@
+{
+  "name": "@baseguard1324/agentkit-actions",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "description": "Official Coinbase AgentKit ActionProvider for BaseGuard — 58 pay-per-call Base/Solana security, CEX arbitrage, Polymarket surebets, MEV slippage & Ed25519 signed compliance certificates with 10% referrer credits.",
+  "keywords": [
+    "coinbase-agentkit",
+    "agentkit",
+    "baseguard",
+    "x402",
+    "base",
+    "defi-security",
+    "arbitrage",
+    "ed25519"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

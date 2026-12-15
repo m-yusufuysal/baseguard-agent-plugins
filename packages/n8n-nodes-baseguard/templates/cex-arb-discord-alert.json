@@ -1,0 +1,30 @@
+{
+  "name": "BaseGuard CEX Arbitrage -> Discord Alert",
+  "nodes": [
+    {
+      "name": "Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": { "rule": { "interval": [{ "field": "minutes", "minutesInterval": 5 }] } }
+    },
+    {
+      "name": "BaseGuard CEX Arb",
+      "type": "n8n-nodes-baseguard.baseGuard",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "parameters": { "operation": "cex-arb-scanner", "payloadJson": "{\"symbol\":\"BTC\"}" }
+    },
+    {
+      "name": "If Spread >= 0.15%",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": { "conditions": { "number": [{ "value1": "={{$json.spreadPct}}", "operation": "largerEqual", "value2": 0.15 }] } }
+    }
+  ],
+  "connections": {
+    "Every 5 Minutes": { "main": [[{ "node": "BaseGuard CEX Arb", "type": "main", "index": 0 }]] },
+    "BaseGuard CEX Arb": { "main": [[{ "node": "If Spread >= 0.15%", "type": "main", "index": 0 }]] }
+  }
+}

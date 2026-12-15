@@ -1,0 +1,28 @@
+{
+  "name": "@baseguard1324/elizaos-plugin",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "description": "Official ElizaOS plugin for BaseGuard — 58 pay-per-call crypto arbitrage, Polymarket odds, perp liquidation, MEV slippage & Base/Solana pre-trade rug-shield actions with 10% referrer credits and Ed25519 trust badges.",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "baseguard",
+    "x402",
+    "crypto-arbitrage",
+    "polymarket",
+    "rug-check",
+    "base",
+    "solana"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
