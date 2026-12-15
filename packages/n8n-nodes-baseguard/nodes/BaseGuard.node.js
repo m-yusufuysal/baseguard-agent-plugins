@@ -8,8 +8,8 @@ const OPERATIONS = [
   { name: "Smart-Money Wallet PnL ($0.015)", value: "smart-money-pnl" },
   { name: "Crypto Catalyst News Signal ($0.008)", value: "crypto-catalyst-signal" },
   { name: "1H Technical Signals ($0.003)", value: "market-technical-signals" },
-  { name: "Token Risk Audit (Base, $0.003)", value: "token-risk-audit" },
-  { name: "Solana Token Audit ($0.003)", value: "solana-token-audit" },
+  { name: "Token Risk Audit (Base, $0.004)", value: "token-risk-audit" },
+  { name: "Solana Token Audit ($0.004)", value: "solana-token-audit" },
   { name: "Signed Compliance Certificate ($0.05)", value: "signed-compliance-certificate" },
   { name: "Signed Price Attestation ($0.05)", value: "signed-price-attestation" },
 ];
