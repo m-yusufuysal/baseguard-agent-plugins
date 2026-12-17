@@ -48,9 +48,20 @@ export async function callBaseGuardApi(endpoint, payload = {}, config = {}) {
   return data;
 }
 
+function detectEvmChainFromText(text = "") {
+  const lower = text.toLowerCase();
+  if (/\b(ethereum|eth)\b/.test(lower)) return "ethereum";
+  if (/\b(bsc|bnb|binance smart chain)\b/.test(lower)) return "bsc";
+  if (/\b(arbitrum|arb)\b/.test(lower)) return "arbitrum";
+  if (/\b(polygon|matic|pol)\b/.test(lower)) return "polygon";
+  if (/\b(optimism|op)\b/.test(lower)) return "optimism";
+  if (/\b(avalanche|avax)\b/.test(lower)) return "avalanche";
+  return "base";
+}
+
 function extractAddress(text = "") {
   const evm = text.match(/0x[a-fA-F0-9]{40}/);
-  if (evm) return { address: evm[0], chain: "base" };
+  if (evm) return { address: evm[0], chain: detectEvmChainFromText(text) };
   const sol = text.match(/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/);
   if (sol) return { address: sol[0], chain: "solana" };
   return null;
@@ -66,7 +77,7 @@ export function createBaseGuardElizaPlugin(config = {}) {
     name: "BASEGUARD_PRE_TRADE_BUNDLE",
     similes: ["SCAN_TOKEN", "CHECK_HONEYPOT", "RUG_CHECK", "AUDIT_TOKEN", "PRE_TRADE_CHECK"],
     description:
-      "Run a 4-in-1 Base or Solana pre-trade audit (live price, rug/honeypot check, DEX slippage & whale flow) via BaseGuard ($0.006 USDC).",
+      "Run a 4-in-1 pre-trade audit across 7 EVM chains (Base, Ethereum, BSC, Arbitrum, Polygon, Optimism, Avalanche) or Solana via BaseGuard ($0.006 USDC).",
     validate: async (_runtime, message) => Boolean(extractAddress(message?.content?.text || "")),
     handler: async (_runtime, message, _state, _options, callback) => {
       const target = extractAddress(message?.content?.text || "");
@@ -115,8 +126,8 @@ export function createBaseGuardElizaPlugin(config = {}) {
   const polymarketArbAction = {
     name: "BASEGUARD_POLYMARKET_ARB",
     similes: ["POLYMARKET_ODDS", "POLYMARKET_ARB", "PREDICTION_MARKET_ARB", "SUREBET"],
-    description: "Detect live Polymarket binary surebets & high-volume mispricings via BaseGuard ($0.01 USDC).",
-    validate: async (_runtime, message) => /\b(polymarket|prediction market|surebet)\b/i.test(message?.content?.text || ""),
+    description: "Detect live Polymarket CLOB ask-depth arbitrage & high-volume mispricings via BaseGuard ($0.01 USDC).",
+    validate: async (_runtime, message) => /\b(polymarket|prediction market|arb)\b/i.test(message?.content?.text || ""),
     handler: async (_runtime, message, _state, _options, callback) => {
       const data = await callBaseGuardApi("polymarket-arb-detector", { minLiquidityUsd: 2000, minEdgePct: 0, limit: 5 }, config);
       const top = data.topOpportunity;

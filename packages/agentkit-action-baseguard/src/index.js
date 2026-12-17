@@ -18,8 +18,23 @@ export class BaseGuardActionProvider {
   }
 
   supportsNetwork(network) {
-    const id = String(network?.networkId || network || "").toLowerCase();
-    return !id || id.includes("base") || id.includes("solana") || id.includes("eip155:8453");
+    const id = String(network?.networkId || network?.chainId || network || "").toLowerCase();
+    return (
+      !id ||
+      id.includes("base") ||
+      id.includes("ethereum") ||
+      id.includes("eth") ||
+      id.includes("bsc") ||
+      id.includes("bnb") ||
+      id.includes("arbitrum") ||
+      id.includes("polygon") ||
+      id.includes("matic") ||
+      id.includes("optimism") ||
+      id.includes("avalanche") ||
+      id.includes("avax") ||
+      id.includes("solana") ||
+      /^eip155:(1|10|56|137|8453|42161|43114|84532)$/.test(id)
+    );
   }
 
   async invoke(endpoint, payload = {}) {
@@ -56,7 +71,7 @@ export class BaseGuardActionProvider {
       {
         name: "baseguard_pre_trade_bundle",
         description:
-          "4-in-1 pre-trade gate for Base or Solana tokens: returns live price, honeypot/rug audit, DEX slippage & whale flow with ALLOW/CAUTION/BLOCK verdict ($0.006 USDC).",
+          "4-in-1 pre-trade gate across 7 EVM chains (Base, ETH, BSC, ARB, POL, OP, AVAX) + Solana: returns live price, honeypot/rug audit, DEX slippage & whale flow with ALLOW/CAUTION/BLOCK verdict ($0.006 USDC).",
         invoke: (args) => this.invoke("pre-trade-bundle", args),
       },
       {
@@ -68,7 +83,7 @@ export class BaseGuardActionProvider {
       {
         name: "baseguard_polymarket_arb_detector",
         description:
-          "Detect live Polymarket binary surebets (YES+NO < 1.0) and high-volume mispricing opportunities ($0.01 USDC).",
+          "Detect live Polymarket CLOB ask-depth arbitrage (YES+NO ask < 1.0) and high-volume mispricing opportunities ($0.01 USDC).",
         invoke: (args) => this.invoke("polymarket-arb-detector", args),
       },
       {
