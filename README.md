@@ -4,14 +4,14 @@
 
 # baseguard-agent-plugins
 
-**Official agent framework plugins & n8n community node for [BaseGuard](https://baseguard.xyz) — 59 crypto trading, Polymarket arbitrage, perp liquidation, MEV slippage & 7-EVM + Solana security APIs with built-in 10% referral credits.**
+**Official agent framework plugins & n8n community node for [BaseGuard](https://baseguard.xyz) — 66 x402 v2 APIs across 10 settlement chains: OpenAI-compatible LLM, deep research, structured scraping, domain intel, action-gate, multi-chain RPC, crypto trading & security.**
 
 [![GitHub Stars](https://img.shields.io/github/stars/m-yusufuysal/baseguard-agent-plugins?style=flat-square&logo=github)](https://github.com/m-yusufuysal/baseguard-agent-plugins/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![ElizaOS](https://img.shields.io/badge/ElizaOS-Plugin-6366f1?style=flat-square)](packages/elizaos-plugin-baseguard)
 [![AgentKit](https://img.shields.io/badge/Coinbase-AgentKit-0052ff?style=flat-square)](packages/agentkit-action-baseguard)
 [![n8n](https://img.shields.io/badge/n8n-Community%20Node-ea4b71?style=flat-square)](packages/n8n-nodes-baseguard)
-[![BaseGuard](https://img.shields.io/badge/BaseGuard-59%20APIs%20%7C%2042%20MCP%20%7C%208%20Chains-00c853?style=flat-square)](https://baseguard.xyz)
+[![BaseGuard](https://img.shields.io/badge/BaseGuard-66%20APIs%20%7C%2042%20MCP%20%7C%2010%20Chains-00c853?style=flat-square)](https://baseguard.xyz)
 
 </div>
 
