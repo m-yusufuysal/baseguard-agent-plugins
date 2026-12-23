@@ -1,27 +1,58 @@
 {
   "name": "@baseguard1324/agentkit-actions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "main": "src/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
-  "description": "Official Coinbase AgentKit ActionProvider for BaseGuard — 58 pay-per-call Base/Solana security, CEX arbitrage, Polymarket surebets, MEV slippage & Ed25519 signed compliance certificates with 10% referrer credits.",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "description": "Official Coinbase AgentKit ActionProvider for BaseGuard: 10 pre-trade security and market-risk actions (pre-trade bundle, quick-vet, token risk, tx firewall, action gate, liquidity, whale flow, CEX arbitrage, MEV slippage, signed compliance) paid per call via x402 USDC or a prepaid key.",
   "keywords": [
     "coinbase-agentkit",
     "agentkit",
+    "action-provider",
     "baseguard",
     "x402",
     "base",
     "defi-security",
-    "arbitrage",
+    "pre-trade",
     "ed25519"
   ],
   "license": "MIT",
+  "homepage": "https://baseguard.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-yusufuysal/baseguard-agent-plugins.git",
+    "directory": "packages/agentkit-action-baseguard"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.35.0",
+    "@x402/fetch": "^2.35.0",
+    "reflect-metadata": "^0.2.2",
+    "viem": "^2.23.0",
+    "x402-fetch": "^1.2.0",
+    "zod": "^3.24.2"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": "^0.10.0"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
   }
 }

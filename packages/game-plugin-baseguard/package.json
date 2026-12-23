@@ -1,0 +1,60 @@
+{
+  "name": "@baseguard1324/game-plugin",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "description": "Official Virtuals GAME plugin for BaseGuard: 10 GameFunction-compatible pre-trade security and market-risk functions paid per call via x402 USDC or a prepaid key.",
+  "keywords": [
+    "virtuals",
+    "virtuals-game",
+    "game-plugin",
+    "baseguard",
+    "x402",
+    "base",
+    "defi-security",
+    "pre-trade"
+  ],
+  "license": "MIT",
+  "homepage": "https://baseguard.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-yusufuysal/baseguard-agent-plugins.git",
+    "directory": "packages/game-plugin-baseguard"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.35.0",
+    "@x402/fetch": "^2.35.0",
+    "viem": "^2.23.0",
+    "x402-fetch": "^1.2.0"
+  },
+  "peerDependencies": {
+    "@virtuals-protocol/game": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@virtuals-protocol/game": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
