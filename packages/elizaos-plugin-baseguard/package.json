@@ -1,28 +1,98 @@
 {
   "name": "@baseguard1324/elizaos-plugin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "main": "src/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
-  "description": "Official ElizaOS plugin for BaseGuard — 58 pay-per-call crypto arbitrage, Polymarket odds, perp liquidation, MEV slippage & Base/Solana pre-trade rug-shield actions with 10% referrer credits and Ed25519 trust badges.",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "images"
+  ],
+  "description": "Official ElizaOS plugin (1.x and 2.x) for BaseGuard: pre-trade token security, tx firewall, pre-sign action gate, liquidity, whale flow, CEX arbitrage, Polymarket, perp liquidation and signed compliance actions, paid per call via x402 USDC or a prepaid key.",
   "keywords": [
     "elizaos",
     "elizaos-plugin",
+    "plugin",
     "baseguard",
     "x402",
-    "crypto-arbitrage",
-    "polymarket",
     "rug-check",
+    "pre-trade",
     "base",
     "solana"
   ],
   "license": "MIT",
+  "homepage": "https://baseguard.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-yusufuysal/baseguard-agent-plugins.git",
+    "directory": "packages/elizaos-plugin-baseguard"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.35.0",
+    "@x402/fetch": "^2.35.0",
+    "viem": "^2.23.0",
+    "x402-fetch": "^1.2.0"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@elizaos/core": {
+      "optional": true
+    }
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "BASEGUARD_API_KEY": {
+        "type": "string",
+        "required": false,
+        "sensitive": true,
+        "description": "Prepaid BaseGuard API key (bg_live_...), sent as X-API-Key."
+      },
+      "BASEGUARD_PRIVATE_KEY": {
+        "type": "string",
+        "required": false,
+        "sensitive": true,
+        "description": "Agent wallet private key used to pay BaseGuard per call via x402 USDC when no prepaid key is set."
+      },
+      "BASEGUARD_REFERRER_WALLET": {
+        "type": "string",
+        "required": false,
+        "sensitive": false,
+        "description": "Optional 0x wallet that accrues 10% referral credits on paid calls."
+      },
+      "BASEGUARD_BASE_URL": {
+        "type": "string",
+        "required": false,
+        "sensitive": false,
+        "description": "Optional BaseGuard API base URL (default https://baseguard.xyz)."
+      },
+      "BASEGUARD_FREE_TRIAL": {
+        "type": "string",
+        "required": false,
+        "sensitive": false,
+        "description": "Set to false to disable the keyless free trial on the 5 starter endpoints."
+      }
+    }
+  },
   "engines": {
     "node": ">=20.0.0"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "tsc -p tsconfig.json"
   }
 }
